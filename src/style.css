@@ -264,3 +264,24 @@ body.fs #side { display: none; }
 body.dropping #stage { box-shadow: inset 0 0 0 3px var(--accent); }
 ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; } ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.22); background-clip: padding-box; border: 3px solid transparent; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* ---- themed dropdowns: same <select>; the browser's own list where unsupported or on touch screens ---- */
+  @supports (appearance: base-select) {
+    @media (pointer: fine) {
+      select:not([multiple]):not([size]):not([hidden]), select:not([multiple]):not([size]):not([hidden])::picker(select) { appearance: base-select; }
+      select:not([multiple]):not([size]):not([hidden]) { display: inline-flex; align-items: center; min-height: 0; min-width: 5em; background-image: none; padding-right: 10px; cursor: pointer; white-space: nowrap; gap: 8px; }
+      select:not([multiple]):not([size]):not([hidden])::picker-icon { color: var(--dim); font-size: .65em; margin-inline-start: auto; }
+      select:not([multiple]):not([size]):not([hidden])::picker(select) { background: var(--raise); color: var(--fg); border: 1px solid var(--line); border-radius: 12px; padding: 5px; margin-block: 6px; box-shadow: 0 16px 40px rgb(0 0 0 / .45); max-block-size: min(360px, 100%); font-weight: 400; text-align: left; opacity: 0; }
+      select:not([multiple]):not([size]):not([hidden]):open::picker(select) { opacity: 1; }
+      select:not([multiple]):not([size]):not([hidden]) option { padding: 7px 12px 7px 8px; border-radius: 7px; background: transparent; color: var(--fg); font-weight: 400; }
+      select:not([multiple]):not([size]):not([hidden]) option:hover, select:not([multiple]):not([size]):not([hidden]) option:focus-visible { background: color-mix(in srgb, var(--fg) 9%, transparent); outline: none; }
+      select:not([multiple]):not([size]):not([hidden]) option:checked { font-weight: 700; background: color-mix(in srgb, var(--fg) 9%, transparent); }
+      @media (prefers-reduced-motion: no-preference) {
+        select:not([multiple]):not([size]):not([hidden])::picker-icon { transition: rotate .2s; }
+        select:not([multiple]):not([size]):not([hidden]):open::picker-icon { rotate: 180deg; }
+        select:not([multiple]):not([size]):not([hidden])::picker(select) { translate: 0 -4px; transition: opacity .16s, translate .16s, display .16s, overlay .16s; transition-behavior: allow-discrete; }
+        select:not([multiple]):not([size]):not([hidden]):open::picker(select) { translate: 0 0; }
+        @starting-style { select:not([multiple]):not([size]):not([hidden]):open::picker(select) { opacity: 0; translate: 0 -4px; } }
+      }
+    }
+  }

@@ -15,6 +15,8 @@ import { $, fmt, prettyName, rd, sleepMs, wr } from './util';
 import { ask, dropReplies, mpvRunning, onMpvError, osd, send, takeReply } from './mpv';
 import { closeMenu, hostReady, menuOpen, onMenuOpen, openMenu, setFloat, syncRect, toast } from './overlay';
 import { DEF, FIELDS, Hist, LIMITS, migrate, Prefs, Settings } from './settings';
+// The themed dropdown hands its keys to the page: keep them in the list, as the old one did (Esc closes only the list).
+addEventListener('keydown', (e) => { if ((e.target as Element).closest?.('option')) e.stopImmediatePropagation(); }, true);
 // The player: state, playback, queue, timeline, subtitles, Whisper, clips, keys and start-up.
 // Pure logic (names, queue, subtitles, markers) is in queue/ and media/, with tests.
 
