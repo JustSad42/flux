@@ -29,12 +29,13 @@ check for a new version a few seconds after they start and offer it in a message
 `.\setup-windows.ps1` (Rust, Node, VS C++ build tools, mpv via winget), reopen PowerShell. Flux finds mpv itself (PATH, then the usual install folders).
 
 ## Make the installer
+Flux uses the icons committed in `src-tauri/icons`. Run `npx tauri icon app-icon.png` only when intentionally regenerating the icon set. This also replaces `icon.icns`.
+
 `.\build-installer.ps1` builds `Flux-Setup.exe`: one file to send to anyone. It carries its own mpv, installs for the current user (no admin prompt), adds a Start menu entry, lists Flux under "Open with" for video/audio files (it never changes your default player; pick Flux as default in Windows Settings → Default apps if you want it), and uninstalls from Settings → Apps. The first run of Windows SmartScreen warns about unsigned apps: More info → Run anyway.
 
 ## Run
 ```
 npm install
-npx tauri icon app-icon.png      # once
 npm run tauri dev                # or: npx tauri build --debug --no-bundle  -> src-tauri\target\debug\flux.exe
 npm run tauri build
 ```

@@ -21,7 +21,7 @@ if (-not (Test-Path "$res\mpv.exe")) {
 }
 
 npm install
-npx tauri icon app-icon.png
+# Use the checked-in icons so building a release preserves custom artwork.
 npx tauri build
 $setup = Get-ChildItem 'src-tauri\target\release\bundle\nsis' -Filter '*-setup.exe' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 Copy-Item $setup.FullName 'Flux-Setup.exe' -Force
