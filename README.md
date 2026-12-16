@@ -38,7 +38,7 @@ npx tauri icon app-icon.png      # once
 npm run tauri dev                # or: npx tauri build --debug --no-bundle  -> src-tauri\target\debug\flux.exe
 npm run tauri build
 ```
-`npm test` runs the name-matching, queue, subtitle, marker and resume tests (no Windows needed). `npm run check` typechecks.
+`npm test` runs the name-matching, queue, subtitle, marker, resume, shortcut, preview, clip and Whisper progress tests (no Windows needed). `npm run check` typechecks.
 `cargo test` (in `src-tauri`) tests the subtitle clean-up.
 
 ## Release
@@ -93,7 +93,7 @@ I skip intro · O skip outro · [ ] speed · 1/2/3 0.25×/0.5×/1× · Backspace
 L A-B loop · X save clip · Delete Recycle Bin · PgUp/PgDn chapters · Ctrl+F search the queue · Ctrl+Q quit · Ctrl+O open · Ctrl+D folder · Ctrl+S screenshot.
 
 ## Testing
-`FLUX_DATA=<folder>` runs a copy on separate settings/history/window position and without the single-window hand-off; give it its own `WEBVIEW2_USER_DATA_FOLDER` too.
+`FLUX_DATA=<folder>` runs a copy on separate settings/history/window position/thumbnail cache and without the single-window hand-off; give it its own `WEBVIEW2_USER_DATA_FOLDER` too.
 mpv's own input can be driven over the pipe from the page (`mpv_cmd` with `mouse x y`, `keydown`/`keyup MBTN_LEFT`, `keypress Ctrl+f`):
 that is how the bottom-edge, click/drag and key handling in `flux.lua` were tested.
 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=<port>` lets a CDP script drive the page.

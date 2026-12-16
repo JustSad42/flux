@@ -1,13 +1,13 @@
 {
   "name": "flux",
   "private": true,
-  "version": "1.2.4",
+  "version": "1.2.5",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "check": "tsc --noEmit",
-    "test": "npx --yes tsx --test src/queue/match.test.ts src/queue/queue.test.ts src/media/media.test.ts",
+    "test": "tsx --test src/shortcuts.test.ts src/queue/match.test.ts src/queue/queue.test.ts src/media/media.test.ts src/media/playback.test.ts",
     "tauri": "tauri"
   },
   "dependencies": {

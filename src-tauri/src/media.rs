@@ -98,7 +98,10 @@ pub(crate) async fn make_thumbs(app: AppHandle, st: State<'_, S>, path: String, 
     gen.store(id, Ordering::SeqCst);
     let exe = st.exe.locked().clone();
     if exe.is_empty() || n == 0 || dur <= 0.0 { return Ok(()); }
-    let cache = app.path().app_cache_dir().map_err(|e| e.to_string())?.join("thumbs");
+    let cache = match test_data_dir() {
+        Some(dir) => dir,
+        None => app.path().app_cache_dir().map_err(|e| e.to_string())?,
+    }.join("thumbs");
     let meta = fs::metadata(&path).map_err(|e| e.to_string())?;
     let dir = cache.join(format!("{:016x}", fnv(&format!("{path}|{}|{:?}", meta.len(), meta.modified().ok()))));
     tauri::async_runtime::spawn_blocking(move || {
